@@ -1,64 +1,135 @@
-import Image from "next/image";
+/**
+ * Demo Page for Enhanced Audio Player
+ * 
+ * This page showcases the EnhancedAudioPlayer component
+ * with a sample audio file and lists all available keyboard shortcuts.
+ */
+
+import EnhancedAudioPlayer from "@/components/EnhancedAudioPlayer";
+
+// Keyboard shortcuts data for the info section
+const KEYBOARD_SHORTCUTS = [
+  { key: "Space", action: "Play / Pause" },
+  { key: "Left Arrow", action: "Skip back 15 seconds" },
+  { key: "Right Arrow", action: "Skip forward 15 seconds" },
+  { key: "Up Arrow", action: "Increase volume" },
+  { key: "Down Arrow", action: "Decrease volume" },
+  { key: "M", action: "Mute / Unmute" },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div className="min-h-screen bg-background">
+      {/* Main content container */}
+      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+        {/* Header section */}
+        <header className="mb-12 text-center">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Enhanced Audio Player Demo
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-3 text-lg text-muted-foreground">
+            A better audio experience for blog readers
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </header>
+
+        {/* Audio player section */}
+        <section className="mb-12" aria-labelledby="player-heading">
+          <h2 id="player-heading" className="sr-only">
+            Audio Player
+          </h2>
+          
+          <EnhancedAudioPlayer
+            src="/sample-audio.wav"
+            title="Sample Audio File"
+          />
+
+          {/* Usage hint */}
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            Try the controls above or use keyboard shortcuts below
+          </p>
+        </section>
+
+        {/* Keyboard shortcuts section */}
+        <section 
+          className="rounded-lg border bg-card p-6 shadow-sm"
+          aria-labelledby="shortcuts-heading"
+        >
+          <h2 
+            id="shortcuts-heading" 
+            className="mb-4 text-lg font-semibold text-card-foreground"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Keyboard Shortcuts
+          </h2>
+          
+          <div className="grid gap-3 sm:grid-cols-2">
+            {KEYBOARD_SHORTCUTS.map(({ key, action }) => (
+              <div 
+                key={key} 
+                className="flex items-center justify-between gap-4 rounded-md bg-muted/50 px-3 py-2"
+              >
+                <span className="text-sm text-muted-foreground">{action}</span>
+                <kbd className="inline-flex min-w-[80px] items-center justify-center rounded border bg-background px-2 py-1 font-mono text-xs font-medium text-foreground">
+                  {key}
+                </kbd>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Features section */}
+        <section className="mt-12" aria-labelledby="features-heading">
+          <h2 
+            id="features-heading" 
+            className="mb-4 text-lg font-semibold text-foreground"
           >
-            Documentation
-          </a>
-        </div>
+            Features
+          </h2>
+          
+          <ul className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Play/pause with visual feedback
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Seekable progress bar
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Playback speed control (0.5x - 2x)
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Skip forward/backward 15 seconds
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Volume control with mute toggle
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Keyboard shortcuts
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Remembers your position
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              Saves volume and speed preferences
+            </li>
+          </ul>
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-16 border-t pt-8 text-center text-sm text-muted-foreground">
+          <p>
+            Built with Next.js, Tailwind CSS, and shadcn/ui
+          </p>
+          <p className="mt-1">
+            Enhanced Audio Player for Cerebralab
+          </p>
+        </footer>
       </main>
     </div>
   );
